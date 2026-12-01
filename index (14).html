@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>טופס כיבודים</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #3b82f6;
+    --primary-dark: #1e2a5e;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --border-focus: #3b82f6;
+    --success: #10b981;
+    --error: #ef4444;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+  }
+
+  body {
+    font-family: 'Segoe UI', 'Heebo', 'Rubik', Tahoma, Arial, sans-serif;
+    background: linear-gradient(135deg, #e0e7ff 0%, #f1f5f9 50%, #dbeafe 100%);
+    min-height: 100vh;
+    color: var(--text);
+    padding: 30px 15px;
+    line-height: 1.6;
+  }
+
+  .container {
+    max-width: 210mm;
+    margin: 0 auto;
+  }
+
+  .form-card {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+
+  .header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: white;
+    padding: 40px 30px;
+    text-align: center;
+    position: relative;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background: linear-gradient(to bottom, transparent, var(--card));
+    pointer-events: none;
+  }
+
+  .header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+
+  .header p {
+    font-size: 1rem;
+    opacity: 0.95;
+    font-weight: 400;
+  }
+
+  .form-body {
+    padding: 40px 35px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .form-group.full-width {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .required {
+    color: var(--error);
+    font-weight: 700;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="tel"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.98rem;
+    font-family: inherit;
+    background: #fafbfc;
+    color: var(--text);
+    transition: all 0.2s ease;
+    direction: rtl;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--border-focus);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #cbd5e1;
+  }
+
+  select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2364748b%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: left 14px center;
+    background-size: 12px;
+    padding-left: 36px;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+    font-family: inherit;
+  }
+
+  .section-divider {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 10px 0 5px;
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+  }
+
+  .actions {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn {
+    padding: 13px 28px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 160px;
+    justify-content: center;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(30, 58, 138, 0.35);
+  }
+
+  .btn-secondary {
+    background: white;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+  }
+
+  .btn-secondary:hover {
+    background: var(--primary);
+    color: white;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1.5px solid var(--border);
+  }
+
+  .btn-ghost:hover {
+    background: #f8fafc;
+    color: var(--text);
+  }
+
+  .btn:active {
+    transform: translateY(0);
+  }
+
+  .computed {
+    background: #f0f9ff;
+    border-color: #bae6fd;
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .help-text {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* Toast notification */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--success);
+    color: white;
+    padding: 14px 24px;
+    border-radius: 10px;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    font-weight: 500;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Mobile responsive */
+  @media (max-width: 700px) {
+    body {
+      padding: 15px 10px;
+    }
+    .header {
+      padding: 30px 20px;
+    }
+    .header h1 {
+      font-size: 1.6rem;
+    }
+    .form-body {
+      padding: 25px 20px;
+    }
+    .form-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .btn {
+      width: 100%;
+    }
+  }
+
+.form-card{
+  max-width:190mm!important;
+}
+.form-body{
+  padding:18px 20px!important;
+}
+.header{
+  padding:18px 20px!important;
+}
+.header h1{
+  font-size:1.4rem!important;
+  margin-bottom:2px!important;
+}
+.form-grid{
+  gap:10px!important;
+}
+textarea{
+  min-height:55px!important;
+}
+label{
+  font-size:0.82rem!important;
+}
+input,select,textarea{
+  padding:7px 9px!important;
+  font-size:0.86rem!important;
+}
+.section-divider{
+  margin:2px 0!important;
+}
+.help-text{
+  display:none!important;
+}
+</style>
+<style>
+  /* ===== דף הדפסה / PDF (נבנה מהנתונים, תמיד עמוד אחד) ===== */
+  #sheetWrap {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 190mm;
+    height: 0;
+    overflow: hidden;
+    z-index: -1;
+    background: #fff;
+  }
+  #sheet {
+    width: 190mm;
+    background: #fff;
+    color: #0f172a;
+    font-family: 'Segoe UI', 'Heebo', 'Rubik', Tahoma, Arial, sans-serif;
+    direction: rtl;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+  #sheet .s-head {
+    background: #1e3a8a;
+    color: #fff;
+    text-align: center;
+    padding: 12px 10px 10px;
+    border-radius: 6px;
+  }
+  #sheet .s-head h1 { font-size: 19pt; font-weight: 700; margin: 0; }
+  #sheet .s-head p { font-size: 10pt; margin: 2px 0 0; opacity: .95; }
+  #sheet .s-meta { text-align: left; font-size: 9pt; color: #64748b; margin: 4px 2px 0; }
+  #sheet .s-sec {
+    margin: 10px 0 5px;
+    padding-bottom: 3px;
+    border-bottom: 1.5px solid #1e3a8a;
+    color: #1e3a8a;
+    font-weight: 700;
+    font-size: 11pt;
+  }
+  #sheet .s-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+  #sheet .s-f { border: 1px solid #cbd5e1; border-radius: 4px; padding: 3px 8px 4px; min-height: 40px; }
+  #sheet .s-f.full { grid-column: 1 / -1; }
+  #sheet .s-l { font-size: 8.5pt; color: #475569; font-weight: 600; }
+  #sheet .s-v { font-size: 11pt; white-space: pre-wrap; word-break: break-word; min-height: 16px; }
+  #sheet .s-v.multi-col { column-gap: 14px; }
+  #sheet .s-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 22px; font-size: 10pt; }
+  #sheet .s-sign div { border-top: 1px solid #0f172a; padding-top: 3px; text-align: center; }
+
+  @page { size: A4 portrait; margin: 6mm; }
+  @media print {
+    html, body { background: #fff !important; padding: 0 !important; margin: 0 !important; min-height: 0 !important; }
+    .container, .toast { display: none !important; }
+    #sheetWrap { position: static !important; width: auto !important; height: auto !important; overflow: visible !important; z-index: auto !important; }
+    #sheet { zoom: var(--fit, 1); }
+    #sheet .s-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="form-card" id="formCard">
+
+    <div class="header">
+      <h1>טופס כיבודים</h1>
+      <p>יש לצרף להזמנת רכש לכיבוד</p>
+    </div>
+
+    <div class="form-body">
+      <form id="refreshmentsForm" onsubmit="return false;">
+        <div class="form-grid">
+
+          <div class="section-divider">פרטי האירוע</div>
+
+          <div class="form-group full-width">
+            <label for="eventName">שם האירוע <span class="required">*</span></label>
+            <input type="text" id="eventName" name="eventName" required>
+          </div>
+
+          <div class="form-group">
+            <label for="unit">יחידה מזמינה <span class="required">*</span></label>
+            <input type="text" id="unit" name="unit" required>
+          </div>
+
+          <div class="form-group">
+            <label for="reason">סיבת הרכישה <span class="required">*</span></label>
+            <select id="reason" name="reason" required>
+              <option value="">אנא בחר</option>
+              <option value="אירוע">אירוע</option>
+              <option value="טקס">טקס</option>
+              <option value="ישיבה">ישיבה</option>
+              <option value="כנס">כנס</option>
+              <option value="אחר">אחר</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="meetingType">סוג המפגש <span class="required">*</span></label>
+            <select id="meetingType" name="meetingType" required>
+              <option value="">אנא בחר</option>
+              <option value="אירוע">אירוע</option>
+              <option value="טקס">טקס</option>
+              <option value="ישיבה">ישיבה</option>
+              <option value="כנס">כנס</option>
+              <option value="אחר">אחר</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="duration">אורך המפגש <span class="required">*</span></label>
+            <select id="duration" name="duration" required>
+              <option value="">אנא בחר</option>
+              <option value="חצי שעה">חצי שעה</option>
+              <option value="שעה">שעה</option>
+              <option value="שעתיים">שעתיים</option>
+              <option value="שלוש שעות">שלוש שעות</option>
+              <option value="מעל לשלוש שעות">מעל לשלוש שעות</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="location">מיקום המפגש <span class="required">*</span></label>
+            <input type="text" id="location" name="location" required>
+          </div>
+
+          <div class="section-divider">פרטים כספיים</div>
+
+          <div class="form-group">
+            <label for="participants">מספר מוזמנים <span class="required">*</span></label>
+            <input type="number" id="participants" name="participants" min="1" required>
+          </div>
+
+          <div class="form-group">
+            <label for="totalCost">סה"כ עלות המפגש (כולל מע"מ) <span class="required">*</span></label>
+            <input type="number" id="totalCost" name="totalCost" min="0" step="0.01" required>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="costPerPerson">סה"כ עלות למשתתף (כולל מע"מ)</label>
+            <input type="text" id="costPerPerson" name="costPerPerson" class="computed" readonly>
+          </div>
+
+          <div class="section-divider">איש/ת קשר</div>
+
+          <div class="form-group">
+            <label for="contact">איש/ת קשר לבירורים <span class="required">*</span></label>
+            <input type="text" id="contact" name="contact" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">טלפון של איש/ת הקשר <span class="required">*</span></label>
+            <input type="tel" id="phone" name="phone" required>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="participantList">רשימת שמות המשתתפים במפגש <span class="required">*</span></label>
+            <textarea id="participantList" name="participantList" required placeholder="ניתן להזין שם בכל שורה"></textarea>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="notes">הערות</label>
+            <textarea id="notes" name="notes"></textarea>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-primary" onclick="saveAsPDF()">שמירה כ-PDF</button>
+            <button type="button" class="btn btn-secondary" onclick="printForm()">הדפסה</button>
+            <button type="button" class="btn btn-ghost" onclick="clearForm()">ניקוי טופס</button>
+          </div>
+
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- גרסת הדפסה/PDF - נבנית אוטומטית מהטופס -->
+<div id="sheetWrap"><div id="sheet"></div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const form = document.getElementById('refreshmentsForm');
+  const STORAGE_KEY = 'refreshmentsFormGeneralData';
+  const $ = id => document.getElementById(id);
+
+  // ---- חישוב עלות למשתתף ----
+  const totalCostInput = $('totalCost');
+  const participantsInput = $('participants');
+  const costPerPersonInput = $('costPerPerson');
+
+  function updateCostPerPerson() {
+    const total = parseFloat(totalCostInput.value);
+    const num = parseInt(participantsInput.value, 10);
+    costPerPersonInput.value = (total > 0 && num > 0) ? (total / num).toFixed(2) + ' ש"ח' : '';
+  }
+  totalCostInput.addEventListener('input', updateCostPerPerson);
+  participantsInput.addEventListener('input', updateCostPerPerson);
+
+  // ---- שמירה אוטומטית בדפדפן ----
+  function saveToStorage() {
+    const data = {};
+    new FormData(form).forEach((v, k) => { data[k] = v; });
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+  }
+  function loadFromStorage() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return;
+      const data = JSON.parse(saved);
+      Object.keys(data).forEach(k => { const f = form.elements[k]; if (f) f.value = data[k]; });
+      updateCostPerPerson();
+    } catch (e) {}
+  }
+  form.addEventListener('input', saveToStorage);
+  form.addEventListener('change', saveToStorage);
+  loadFromStorage();
+
+  // ---- הודעות ----
+  let toastTimer;
+  function showToast(message, isError = false) {
+    const t = $('toast');
+    t.textContent = message;
+    t.style.background = isError ? 'var(--error)' : 'var(--success)';
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  // ---- בדיקת שדות חובה ----
+  function validateForm() {
+    let firstInvalid = null;
+    form.querySelectorAll('[required]').forEach(f => {
+      if (!f.value.trim()) {
+        f.style.borderColor = 'var(--error)';
+        if (!firstInvalid) firstInvalid = f;
+      } else {
+        f.style.borderColor = '';
+      }
+    });
+    if (firstInvalid) {
+      firstInvalid.focus();
+      firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return false;
+    }
+    return true;
+  }
+  form.addEventListener('input', e => { e.target.style.borderColor = ''; });
+  form.addEventListener('change', e => { e.target.style.borderColor = ''; });
+
+  // ---- בניית דף ההדפסה מהנתונים ----
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function val(id) { return $(id).value.trim(); }
+  function field(label, value, full, extraClass, style) {
+    return '<div class="s-f' + (full ? ' full' : '') + '"><div class="s-l">' + esc(label) + '</div>' +
+           '<div class="s-v' + (extraClass ? ' ' + extraClass : '') + '"' + (style ? ' style="' + style + '"' : '') + '>' +
+           esc(value) + '</div></div>';
+  }
+  function buildSheet() {
+    const names = val('participantList').split('\n').map(s => s.trim()).filter(Boolean);
+    let cols = 1;
+    if (names.length > 8) cols = 2;
+    if (names.length > 20) cols = 3;
+    if (names.length > 45) cols = 4;
+    const namesStyle = cols > 1 ? 'column-count:' + cols + ';' : '';
+    const today = new Date().toLocaleDateString('he-IL');
+
+    $('sheet').innerHTML =
+      '<div class="s-head"><h1>טופס כיבודים</h1><p>יש לצרף להזמנת רכש לכיבוד</p></div>' +
+      '<div class="s-meta">תאריך הפקה: ' + esc(today) + '</div>' +
+      '<div class="s-sec">פרטי האירוע</div><div class="s-grid">' +
+        field('שם האירוע', val('eventName'), true) +
+        field('יחידה מזמינה', val('unit')) +
+        field('סיבת הרכישה', val('reason')) +
+        field('סוג המפגש', val('meetingType')) +
+        field('אורך המפגש', val('duration')) +
+        field('מיקום המפגש', val('location'), true) +
+      '</div>' +
+      '<div class="s-sec">פרטים כספיים</div><div class="s-grid">' +
+        field('מספר מוזמנים', val('participants')) +
+        field('סה"כ עלות המפגש (כולל מע"מ)', val('totalCost') ? val('totalCost') + ' ש"ח' : '') +
+        field('סה"כ עלות למשתתף (כולל מע"מ)', val('costPerPerson'), true) +
+      '</div>' +
+      '<div class="s-sec">איש/ת קשר</div><div class="s-grid">' +
+        field('איש/ת קשר לבירורים', val('contact')) +
+        field('טלפון של איש/ת הקשר', val('phone')) +
+        field('רשימת שמות המשתתפים במפגש' + (names.length ? ' (' + names.length + ')' : ''), names.join('\n'), true, 'multi-col', namesStyle) +
+        field('הערות', val('notes'), true) +
+      '</div>' +
+      '<div class="s-sign"><div>חתימת המזמין/ה</div><div>תאריך</div></div>';
+  }
+
+  // התאמה לעמוד A4 אחד בהדפסה (גובה שמיש: 297 פחות שוליים 12 מ"מ)
+  function fitSheetForPrint() {
+    buildSheet();
+    const sheet = $('sheet');
+    sheet.style.removeProperty('--fit');
+    const mmToPx = 96 / 25.4;
+    const usable = (297 - 12 - 2) * mmToPx;   // 2 מ"מ מרווח ביטחון
+    const h = sheet.scrollHeight;
+    const fit = h > usable ? (usable / h) : 1;
+    document.documentElement.style.setProperty('--fit', fit.toFixed(4));
+  }
+  window.addEventListener('beforeprint', fitSheetForPrint);
+
+  function printForm() {
+    fitSheetForPrint();
+    window.print();
+  }
+
+  // ---- טעינת ספריות PDF (עם גיבוי ל-CDN נוסף) ----
+  function loadScript(urls) {
+    return new Promise((resolve, reject) => {
+      const tryAt = i => {
+        if (i >= urls.length) return reject(new Error('load failed'));
+        const s = document.createElement('script');
+        s.src = urls[i];
+        s.onload = resolve;
+        s.onerror = () => { s.remove(); tryAt(i + 1); };
+        document.head.appendChild(s);
+      };
+      tryAt(0);
+    });
+  }
+  let libsPromise = null;
+  function loadPdfLibs() {
+    if (window.html2canvas && window.jspdf) return Promise.resolve();
+    if (!libsPromise) {
+      libsPromise = Promise.all([
+        window.html2canvas ? null : loadScript([
+          'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+          'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js'
+        ]),
+        window.jspdf ? null : loadScript([
+          'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
+          'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'
+        ])
+      ]).catch(e => { libsPromise = null; throw e; });
+    }
+    return libsPromise;
+  }
+  loadPdfLibs().catch(() => {});   // טעינה מוקדמת ברקע
+
+  // ---- שמירה כ-PDF: תמיד עמוד A4 אחד ----
+  let busy = false;
+  async function saveAsPDF() {
+    if (busy) return;
+    if (!validateForm()) { showToast('יש למלא את כל השדות המסומנים', true); return; }
+    busy = true;
+    showToast('יוצר PDF...');
+    try {
+      await loadPdfLibs();
+      buildSheet();
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+
+      const sheet = $('sheet');
+      const canvas = await html2canvas(sheet, {
+        scale: 2.5,
+        backgroundColor: '#ffffff',
+        useCORS: true,
+        logging: false,
+        scrollX: 0,
+        scrollY: 0,
+        windowWidth: 1000,
+        onclone: doc => {
+          const w = doc.getElementById('sheetWrap');
+          w.style.height = 'auto';
+          w.style.overflow = 'visible';
+          w.style.zIndex = '1';
+        }
+      });
+
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true });
+      const margin = 10;
+      const maxW = 210 - margin * 2;
+      const maxH = 297 - margin * 2;
+      const ratio = canvas.height / canvas.width;
+      let w = maxW, h = maxW * ratio;
+      if (h > maxH) { h = maxH; w = maxH / ratio; }     // הקטנה כדי להיכנס בעמוד אחד
+      const x = (210 - w) / 2;
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', x, margin, w, h);
+
+      const safe = s => s.replace(/[\\/:*?"<>|]+/g, '-').trim();
+      const eventName = safe(val('eventName')) || 'טופס-כיבודים';
+      const today = new Date().toLocaleDateString('he-IL').replace(/[./]/g, '-');
+      pdf.save('טופס-כיבודים_' + eventName + '_' + today + '.pdf');
+      showToast('הקובץ נשמר בהצלחה');
+    } catch (err) {
+      console.error(err);
+      showToast('שגיאה ביצירת PDF – אפשר להשתמש ב"הדפסה" ולבחור "שמירה כ-PDF"', true);
+    } finally {
+      busy = false;
+    }
+  }
+
+  // ---- ניקוי ----
+  function clearForm() {
+    if (confirm('האם לנקות את כל הטופס?')) {
+      form.reset();
+      costPerPersonInput.value = '';
+      form.querySelectorAll('[required]').forEach(f => f.style.borderColor = '');
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      showToast('הטופס נוקה');
+    }
+  }
+</script>
+
+</body>
+</html>
